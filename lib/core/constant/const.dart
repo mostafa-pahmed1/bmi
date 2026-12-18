@@ -15,4 +15,5 @@ class Constants {
   static const String home = 'Home';
   static const String gender = 'Gender';
   static const String yourResult = 'Your Result';
+  static const String isSwitched = 'isSwitched';
 }

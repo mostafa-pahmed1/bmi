@@ -1,4 +1,6 @@
 import 'package:bmi/core/constant/const.dart';
+import 'package:bmi/core/theme/app_colors.dart';
+import 'package:bmi/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class AppBarWidget extends StatelessWidget {
@@ -18,7 +20,7 @@ class AppBarWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        color: Color(0xff24263B),
+        color: isSwitched ? AppColors.dark.appBar : AppColors.light.appBar,
       ),
       child: Row(
         children: [
@@ -39,10 +41,8 @@ class AppBarWidget extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 13.0),
                 child: Text(
                   Constants.appName,
-                  style: TextStyle(
-                    color: Color(0xffFFFFFF),
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
+                  style: AppTextStyles.title(
+                    isSwitched ? AppColors.dark.text1 : AppColors.light.text1,
                   ),
                 ),
               ),

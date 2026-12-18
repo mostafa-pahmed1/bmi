@@ -1,4 +1,6 @@
 import 'package:bmi/core/constant/const.dart';
+import 'package:bmi/core/theme/app_colors.dart';
+import 'package:bmi/core/theme/app_text_styles.dart';
 import 'package:bmi/widget/appBar_widget.dart';
 import 'package:bmi/widget/info_widget.dart';
 import 'package:bmi/widget/widget_card_gender.dart';
@@ -21,7 +23,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff1C2135),
+      backgroundColor: isSwitched
+          ? AppColors.dark.scaffoldBackground
+          : AppColors.light.scaffoldBackground,
 
       body: SafeArea(
         child: Padding(
@@ -43,6 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Expanded(
                     child: CardGender(
+                      isSwitched: isSwitched,
                       isMaleSelected: isMaleSelected,
                       gender: Constants.male,
                       icon: Constants.maleIcon,
@@ -58,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   Expanded(
                     child: CardGender(
+                      isSwitched: isSwitched,
                       isMaleSelected: !isMaleSelected,
                       gender: Constants.female,
                       icon: Constants.femaleIcon,
@@ -75,42 +81,46 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: Color(0xff333244),
+                  color: isSwitched
+                      ? AppColors.dark.card2
+                      : AppColors.light.card2,
                 ),
                 child: Column(
                   children: [
                     SizedBox(height: 24),
                     Text(
                       Constants.height,
-                      style: TextStyle(
-                        color: Color(0xff8B8C9E),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w300,
+                      style: AppTextStyles.cardLabel(
+                        isSwitched
+                            ? AppColors.dark.text2
+                            : AppColors.light.text2,
                       ),
                     ),
                     SizedBox(height: 6),
                     Text.rich(
                       TextSpan(
                         text: height.round().toString(),
-                        style: TextStyle(
-                          color: Color(0xffFFFFFF),
-                          fontSize: 40,
-                          fontWeight: FontWeight.bold,
+                        style: AppTextStyles.value(
+                          isSwitched
+                              ? AppColors.dark.text1
+                              : AppColors.light.text1,
                         ),
                         children: [
                           TextSpan(
                             text: " ${Constants.cm}",
-                            style: TextStyle(
-                              color: Color(0xffFFFFFF),
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
+                            style: AppTextStyles.valueUnit(
+                              isSwitched
+                                  ? AppColors.dark.text1
+                                  : AppColors.light.text1,
                             ),
                           ),
                         ],
                       ),
                     ),
                     Slider(
-                      activeColor: Color(0xff3D81E8),
+                      activeColor: isSwitched
+                          ? AppColors.dark.sliderTrack
+                          : AppColors.light.sliderTrack,
                       value: height,
                       min: 35,
                       max: 200,
@@ -129,9 +139,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Expanded(
                     child: InfoWidget(
+                      isSwitched: isSwitched,
                       info: weight,
                       text: Constants.weight,
-                      color: Color(0xff24263B),
+                      color: isSwitched
+                          ? AppColors.dark.card1
+                          : AppColors.light.card1,
                       onPlus: () {
                         setState(() {
                           weight++;
@@ -149,9 +162,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(width: 9),
                   Expanded(
                     child: InfoWidget(
+                      isSwitched: isSwitched,
                       info: age,
                       text: Constants.age,
-                      color: Color(0xff333244),
+                      color: isSwitched
+                          ? AppColors.dark.card2
+                          : AppColors.light.card2,
                       onPlus: () {
                         setState(() {
                           age++;
@@ -185,6 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Constants.height: height,
                 Constants.weight: weight,
                 Constants.age: age,
+                Constants.isSwitched: isSwitched,
               },
             );
           },
@@ -193,11 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(vertical: 25.0),
             child: Text(
               Constants.calculate,
-              style: TextStyle(
-                color: Color(0xffFFFFFF),
-                fontSize: 32,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.buttonLabel(Color(0xffFFFFFF)),
             ),
           ),
         ),

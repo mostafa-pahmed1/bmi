@@ -1,3 +1,5 @@
+import 'package:bmi/core/theme/app_colors.dart';
+import 'package:bmi/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class InfoWidget extends StatelessWidget {
@@ -8,6 +10,7 @@ class InfoWidget extends StatelessWidget {
     required this.color,
     required this.onPlus,
     required this.onMinus,
+    required this.isSwitched,
   });
 
   final double info;
@@ -15,6 +18,7 @@ class InfoWidget extends StatelessWidget {
   final Color color;
   final void Function() onPlus;
   final void Function() onMinus;
+  final bool isSwitched;
 
   @override
   Widget build(BuildContext context) {
@@ -28,18 +32,14 @@ class InfoWidget extends StatelessWidget {
           SizedBox(height: 15),
           Text(
             text,
-            style: TextStyle(
-              color: Color(0xff8B8C9E),
-              fontSize: 20,
-              fontWeight: FontWeight.w300,
+            style: AppTextStyles.cardLabel(
+              isSwitched ? AppColors.dark.text2 : AppColors.light.text2,
             ),
           ),
           Text(
             info.round().toString(),
-            style: TextStyle(
-              color: Color(0xffFFFFFF),
-              fontSize: 40,
-              fontWeight: FontWeight.bold,
+            style: AppTextStyles.value(
+              isSwitched ? AppColors.dark.text1 : AppColors.light.text1,
             ),
           ),
           SizedBox(height: 10),
@@ -50,10 +50,12 @@ class InfoWidget extends StatelessWidget {
               IconButton(
                 onPressed: onMinus,
                 icon: Icon(Icons.remove),
-                color: Color(0xffFFFFFF),
+                color: isSwitched ? AppColors.dark.icon : AppColors.light.icon,
                 iconSize: 40,
                 style: IconButton.styleFrom(
-                  backgroundColor: Color(0xff8B8C9E),
+                  backgroundColor: isSwitched
+                      ? AppColors.dark.buttonText
+                      : AppColors.light.buttonText,
                   elevation: 6,
                   shadowColor: Colors.black,
                 ),
@@ -63,12 +65,14 @@ class InfoWidget extends StatelessWidget {
               IconButton(
                 onPressed: onPlus,
                 icon: Icon(Icons.add),
-                color: Color(0xffFFFFFF),
+                color: isSwitched ? AppColors.dark.icon : AppColors.light.icon,
                 iconSize: 40,
                 style: IconButton.styleFrom(
                   elevation: 6,
                   shadowColor: Colors.black,
-                  backgroundColor: Color(0xff8B8C9E),
+                  backgroundColor: isSwitched
+                      ? AppColors.dark.buttonText
+                      : AppColors.light.buttonText,
                 ),
               ),
             ],
